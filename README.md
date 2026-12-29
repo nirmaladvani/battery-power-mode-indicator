@@ -9,7 +9,7 @@
 <a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/GNOME-45--51-77767B?logo=gnome&logoColor=white" alt="GNOME Version"></a>
 <a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/Version-6-blue" alt="Version"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--2.0-blue" alt="License"></a>
-<a href="stargazers"><img src="https://img.shields.io/github/stars/nirmaladvani/battery-power-mode-indicator?style=flat&color=yellow&label=Stars" alt="Stars"></a>
+<a href=""><img src="https://img.shields.io/github/stars/nirmaladvani/battery-power-mode-indicator?style=flat&color=yellow&label=Stars" alt="Stars"></a>
 </p>
 
 
