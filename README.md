@@ -1,6 +1,7 @@
 # Battery Power Mode Indicator
-
+<!-- DOWNLOADS-BADGE-START -->
 [![Downloads](https://img.shields.io/badge/downloads-1976-blue)](https://extensions.gnome.org/extension/9204/battery-power-mode-indicator/)
+<!-- DOWNLOADS-BADGE-END -->
 [![Stars](https://img.shields.io/github/stars/nirmaladvani/battery-power-mode-indicator?style=flat&color=yellow)](https://github.com/nirmaladvani/battery-power-mode-indicator/stargazers)
 [![License](https://img.shields.io/badge/license-GPL--2.0-blue)](https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/LICENSE)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnirmaladvani%2Fbattery-power-mode-indicator%2Fmain%2Fmetadata.json&query=%24.version&label=version)](https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json)
