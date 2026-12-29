@@ -25,11 +25,16 @@ GRAPH_FILE = ROOT / "assets" / "downloads-graph.svg"
 README_FILE = ROOT / "README.md"
 
 # Match the exact uppercase markers used in README.md.
-BADGE_BLOCK_RE = re.compile(
-    r"<!-- DOWNLOADS-BADGE-START -->.*?"
-    r"<!-- DOWNLOADS-BADGE-END -->",
-    re.DOTALL,
+
+badge_block = (
+    "<!-- DOWNLOADS-BADGE-START -->\n"
+    f'<a href="{EXTENSION_URL}">'
+    f'<img src="https://img.shields.io/badge/'
+    f'downloads-{downloads}-blue" alt="Downloads">'
+    "</a>\n"
+    "<!-- DOWNLOADS-BADGE-END -->"
 )
+
 
 
 def fetch_downloads() -> int:
