@@ -11,7 +11,6 @@
 
 [<img src="https://github.com/aunetx/files_utils/raw/master/get_it_on_gnome_extensions.png" height="100" align="right">](https://extensions.gnome.org/extension/9204/battery-power-mode-indicator/)
 
----
 
 
 A GNOME Shell extension that visually indicates your active power profile by changing the battery icon color.
