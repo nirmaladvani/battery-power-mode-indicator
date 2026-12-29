@@ -3,12 +3,12 @@
 
 <p>
 <!-- DOWNLOADS-BADGE-START -->
-<a href="https://extensions.gnome.org/extension/9204/battery-power-mode-indicator/"><img src="https://img.shields.io/badge/downloads-1976-blue" alt="Downloads"></a>
+<a href="https://extensions.gnome.org/extension/9204/battery-power-mode-indicator/"><img src="https://img.shields.io/badge/Downloads-1976-blue" alt="Downloads"></a>
 <!-- DOWNLOADS-BADGE-END -->
 <a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/GNOME-45--51-77767B?logo=gnome&logoColor=white" alt="GNOME Version"></a>
-<a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/version-6-blue" alt="Version"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="License"></a>
-<a href="stargazers"><img src="https://img.shields.io/github/stars/nirmaladvani/battery-power-mode-indicator?style=flat&color=yellow" alt="Stars"></a>
+<a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/Version-6-blue" alt="Version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--2.0-blue" alt="License"></a>
+<a href="stargazers"><img src="https://img.shields.io/github/stars/nirmaladvani/battery-power-mode-indicator?style=flat&color=yellow&label=Stars" alt="Stars"></a>
 </p>
 
 
