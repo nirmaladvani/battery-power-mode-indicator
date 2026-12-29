@@ -25,16 +25,11 @@ GRAPH_FILE = ROOT / "assets" / "downloads-graph.svg"
 README_FILE = ROOT / "README.md"
 
 # Match the exact uppercase markers used in README.md.
-
-badge_block = (
-    "<!-- DOWNLOADS-BADGE-START -->\n"
-    f'<a href="{EXTENSION_URL}">'
-    f'<img src="https://img.shields.io/badge/'
-    f'Downloads-{downloads}-blue" alt="Downloads">'
-    "</a>\n"
-    "<!-- DOWNLOADS-BADGE-END -->"
+BADGE_BLOCK_RE = re.compile(
+    r"<!-- DOWNLOADS-BADGE-START -->.*?"
+    r"<!-- DOWNLOADS-BADGE-END -->",
+    re.DOTALL,
 )
-
 
 
 def fetch_downloads() -> int:
@@ -53,7 +48,9 @@ def fetch_downloads() -> int:
     downloads = int(payload["downloads"])
 
     if downloads < 0:
-        raise ValueError("Invalid download count received from GNOME Extensions")
+        raise ValueError(
+            "Invalid download count received from GNOME Extensions"
+        )
 
     return downloads
 
@@ -407,7 +404,7 @@ def generate_graph(history: list[dict[str, object]]) -> str:
 
 
 def update_readme(downloads: int) -> None:
-    """Update the README downloads badge."""
+    """Update only the README downloads badge."""
 
     if not README_FILE.exists():
         raise FileNotFoundError(
@@ -418,11 +415,15 @@ def update_readme(downloads: int) -> None:
         encoding="utf-8"
     )
 
+    # Generate HTML instead of Markdown.
+    # This allows the badge to render inside an HTML paragraph.
+
     badge_block = (
         "<!-- DOWNLOADS-BADGE-START -->\n"
-        f"[![Downloads](https://img.shields.io/badge/"
-        f"Downloads-{downloads}-blue)]"
-        f"({EXTENSION_URL})\n"
+        f'<a href="{EXTENSION_URL}">'
+        f'<img src="https://img.shields.io/badge/'
+        f'Downloads-{downloads}-blue" alt="Downloads">'
+        "</a>\n"
         "<!-- DOWNLOADS-BADGE-END -->"
     )
 
