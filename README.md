@@ -21,7 +21,6 @@ A GNOME Shell extension that visually indicates your active power profile by cha
 
 - **Real-time Updates**: Instant color changes when switching power profiles
 - **Full Customization**: Adjustable colors via extension preferences
-- **Broad Compatibility**: Works with GNOME Shell 45–51
 
 ## Installation
 
@@ -47,9 +46,9 @@ cp -r ./* ~/.local/share/gnome-shell/extensions/battery-power-mode-indicator@nir
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/battery-power-mode-indicator@nirmaladvani.github.com/schemas/
 ```
 
-**X11:** Restart GNOME Shell: Alt+F2, type R, and press Enter
-
 **Wayland:** Restart or logout and login back.
+
+**X11:** Restart GNOME Shell: Alt+F2, type R, and press Enter
 
 ## Downloads
 
