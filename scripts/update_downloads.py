@@ -30,7 +30,7 @@ badge_block = (
     "<!-- DOWNLOADS-BADGE-START -->\n"
     f'<a href="{EXTENSION_URL}">'
     f'<img src="https://img.shields.io/badge/'
-    f'downloads-{downloads}-blue" alt="Downloads">'
+    f'Downloads-{downloads}-blue" alt="Downloads">'
     "</a>\n"
     "<!-- DOWNLOADS-BADGE-END -->"
 )
@@ -421,7 +421,7 @@ def update_readme(downloads: int) -> None:
     badge_block = (
         "<!-- DOWNLOADS-BADGE-START -->\n"
         f"[![Downloads](https://img.shields.io/badge/"
-        f"downloads-{downloads}-blue)]"
+        f"Downloads-{downloads}-blue)]"
         f"({EXTENSION_URL})\n"
         "<!-- DOWNLOADS-BADGE-END -->"
     )
