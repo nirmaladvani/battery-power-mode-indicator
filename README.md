@@ -12,15 +12,13 @@
 <a href=""><img src="https://img.shields.io/github/stars/nirmaladvani/battery-power-mode-indicator?style=flat&color=yellow&label=Stars" alt="Stars"></a>
 </p>
 
-
-
-
 A GNOME Shell extension that visually indicates your active power profile by changing the battery icon color.
 
 ## Features
 
 - **Real-time Updates**: Instant color changes when switching power profiles
 - **Full Customization**: Adjustable colors via extension preferences
+- **Hide Power Mode Indicator icon**: Hide Power Mode Indicator icon in Gnome 50+ via extension preferences
 
 ## Installation
 
