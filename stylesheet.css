@@ -1,5 +1,3 @@
-.quick-settings-system-indicators .system-status-icon,
-.quick-settings-system-indicators .vector-icon {
-    color: inherit;
-}
-
+/* The battery icon color is applied as an inline style on the St.Icon by
+   extension.js, which takes precedence over theme rules such as
+   `#panel .system-status-icon { color: ... !important; }`. */

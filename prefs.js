@@ -80,6 +80,30 @@ export default class PowerColorPreferences extends ExtensionPreferences {
     )
 
     page.add(group)
+
+    const topBarGroup = new Adw.PreferencesGroup({ title: 'Top Bar' })
+
+    const hideRow = new Adw.ActionRow({
+      title: 'Hide Power Mode Icon',
+      subtitle:
+        'Hide the built-in power mode indicator in the top bar. The Power Mode button in the Quick Settings menu stays available.',
+    })
+    const hideSwitch = new Gtk.Switch({
+      active: settings.get_boolean('hide-power-mode-indicator'),
+      valign: Gtk.Align.CENTER,
+    })
+    settings.bind(
+      'hide-power-mode-indicator',
+      hideSwitch,
+      'active',
+      Gio.SettingsBindFlags.DEFAULT,
+    )
+    hideRow.add_suffix(hideSwitch)
+    hideRow.set_activatable_widget(hideSwitch)
+
+    topBarGroup.add(hideRow)
+    page.add(topBarGroup)
+
     window.add(page)
   }
 }

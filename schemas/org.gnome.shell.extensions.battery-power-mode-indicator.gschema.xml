@@ -33,6 +33,12 @@
       <summary>Enable Balanced color</summary>
       <description>Whether to apply color in balanced profile</description>
     </key>
+
+    <key name="hide-power-mode-indicator" type="b">
+      <default>false</default>
+      <summary>Hide power mode icon in top bar</summary>
+      <description>Hide the built-in power mode indicator icon in the top bar</description>
+    </key>
   </schema>
 </schemalist>
 
