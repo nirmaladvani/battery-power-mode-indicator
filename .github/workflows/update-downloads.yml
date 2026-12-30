@@ -1,9 +1,15 @@
+yaml
 name: Update Download Stats
 
 on:
   schedule:
-    - cron: "23 3 * * *"
+    - cron: "30 4 * * *"
+
   workflow_dispatch:
+
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -15,6 +21,7 @@ concurrency:
 jobs:
   update-downloads:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -31,7 +38,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add README.md data/downloads.json assets/downloads-graph.svg
+
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
