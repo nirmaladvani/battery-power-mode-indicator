@@ -1,12 +1,9 @@
-yaml
 name: Update Download Stats
 
 on:
   schedule:
     - cron: "30 4 * * *"
-
   workflow_dispatch:
-
   push:
     branches:
       - main
