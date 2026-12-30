@@ -23,6 +23,7 @@ EXTENSION_URL = (
 DATA_FILE = ROOT / "data" / "downloads.json"
 GRAPH_FILE = ROOT / "assets" / "downloads-graph.svg"
 README_FILE = ROOT / "README.md"
+METADATA_FILE = ROOT / "metadata.json"
 
 # Match the exact uppercase markers used in README.md.
 BADGE_BLOCK_RE = re.compile(
@@ -450,6 +451,30 @@ def update_readme(downloads: int) -> None:
         encoding="utf-8",
     )
 
+def update_version_badge() -> None:
+    """Update the GNOME extension version badge in README."""
+
+    with METADATA_FILE.open(encoding="utf-8") as handle:
+        metadata = json.load(handle)
+
+    version = int(metadata["version"])
+
+    content = README_FILE.read_text(encoding="utf-8")
+
+    pattern = r'(img\.shields\.io/badge/Version-)\d+(-blue)'
+
+    updated, count = re.subn(
+        pattern,
+        rf'\g<1>{version}\g<2>',
+        content,
+        count=1,
+    )
+
+    if count != 1:
+        raise RuntimeError("Could not find version badge in README.md")
+
+    README_FILE.write_text(updated, encoding="utf-8")
+
 
 def main() -> None:
     """Update downloads, history, graph, and README."""
@@ -494,6 +519,7 @@ def main() -> None:
     )
 
     update_readme(downloads)
+    update_version_badge()
 
     print(
         f"Successfully recorded {downloads:,} downloads "
