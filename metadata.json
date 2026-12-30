@@ -5,5 +5,5 @@
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.battery-power-mode-indicator",
   "url": "https://github.com/nirmaladvani/battery-power-mode-indicator",
-  "version": 6
+  "version": 7
 }
