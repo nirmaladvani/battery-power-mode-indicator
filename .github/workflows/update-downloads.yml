@@ -2,7 +2,7 @@ name: Update Download Stats
 
 on:
   schedule:
-    - cron: "01 0 * * *"
+    - cron: "20 1 * * *"
   workflow_dispatch:
   push:
     branches:
