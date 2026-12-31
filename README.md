@@ -4,7 +4,7 @@
 
 <p>
 <!-- DOWNLOADS-BADGE-START -->
-<a href="https://extensions.gnome.org/extension/9204/battery-power-mode-indicator/"><img src="https://img.shields.io/badge/Downloads-2043-blue" alt="Downloads"></a>
+<a href="https://extensions.gnome.org/extension/9204/battery-power-mode-indicator/"><img src="https://img.shields.io/badge/Downloads-2048-blue" alt="Downloads"></a>
 <!-- DOWNLOADS-BADGE-END -->
 <a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/GNOME-45--51-77767B?logo=gnome&logoColor=white" alt="GNOME Version"></a>
 <a href="https://github.com/nirmaladvani/battery-power-mode-indicator/blob/main/metadata.json"><img src="https://img.shields.io/badge/Version-7-blue" alt="Version"></a>
