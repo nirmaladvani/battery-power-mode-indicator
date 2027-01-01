@@ -271,21 +271,7 @@ def generate_graph(history: list[dict[str, object]]) -> str:
             f'text-anchor="end">{value:,.0f}</text>'
         )
 
-    # X-axis labels.
-
-    if len(points) == 1:
-        label_indices = [0]
-    else:
-        label_count = min(5, len(points))
-
-        label_indices = sorted(
-            {
-                round(
-                    i * (len(points) - 1) / (label_count - 1)
-                )
-                for i in range(label_count)
-            }
-        )
+    # X-axis labels with automatic overlap prevention.
 
     same_year = first_date.year == last_date.year
 
@@ -295,6 +281,34 @@ def generate_graph(history: list[dict[str, object]]) -> str:
         else "%Y-%m-%d"
     )
 
+    min_label_spacing = 85
+
+    label_indices = [0]
+
+    last_label_x = x_position(points[0][0])
+
+    for index in range(1, len(points) - 1):
+        day, _ = points[index]
+
+        x = x_position(day)
+
+        if x - last_label_x >= min_label_spacing:
+            label_indices.append(index)
+            last_label_x = x
+
+    # Always prioritize displaying the latest date.
+
+    if len(points) > 1:
+        last_index = len(points) - 1
+        last_x = x_position(points[-1][0])
+
+        if last_x - last_label_x >= min_label_spacing:
+            label_indices.append(last_index)
+        elif len(label_indices) > 1:
+            label_indices[-1] = last_index
+        else:
+            label_indices.append(last_index)
+
     for index in label_indices:
         day, _ = points[index]
 
@@ -302,9 +316,9 @@ def generate_graph(history: list[dict[str, object]]) -> str:
 
         anchor = "middle"
 
-        if x <= left + 1:
+        if index == 0:
             anchor = "start"
-        elif x >= width - right - 1:
+        elif index == len(points) - 1:
             anchor = "end"
 
         parts.append(
@@ -416,9 +430,6 @@ def update_readme(downloads: int) -> None:
         encoding="utf-8"
     )
 
-    # Generate HTML instead of Markdown.
-    # This allows the badge to render inside an HTML paragraph.
-
     badge_block = (
         "<!-- DOWNLOADS-BADGE-START -->\n"
         f'<a href="{EXTENSION_URL}">'
@@ -450,6 +461,7 @@ def update_readme(downloads: int) -> None:
         updated,
         encoding="utf-8",
     )
+
 
 def update_version_badge() -> None:
     """Update the GNOME extension version badge in README."""
